@@ -719,14 +719,16 @@ function orderMessage(no,f){
    f.delivery==='uni'?'الاستلام: داخل جامعة الأمير مقرن':`المدينة: ${f.city}\nالعنوان: ${f.address}`,
    f.notes?`ملاحظات: ${f.notes}`:'','طريقة الدفع: تحويل بنكي'].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
 }
-let lastOrder=store.get('lastOrder',null);
+let lastOrder=store.get('lastOrder2',null);
+const waApp=t=>`https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(t)}`;
+const waWeb=t=>`https://web.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(t)}`;
+const waNum='0'+WA.slice(3);
 function submitOrder(){
   if(!validate()){toast('فيه بيانات ناقصة ✋');return}
   const d=new Date(),no='KH-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(1000+Math.random()*9000);
   const msg=orderMessage(no,F);
-  const url=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-  lastOrder={no,url,total:cartSub(),tbd:hasTBD()};store.set('lastOrder',lastOrder);
-  window.open(url,'_blank','noopener');
+  lastOrder={no,msg,total:cartSub(),tbd:hasTBD()};store.set('lastOrder2',lastOrder);
+  window.open(waApp(msg),'_blank','noopener');
   cart=[];saveCart();location.hash='done';
 }
 function done(){
@@ -738,7 +740,15 @@ function done(){
   return `<div class="wrap"><div class="done">
     <div class="big">🎉</div><h1>شكرًا لك!</h1>
     <p style="margin:0;font-size:18px;color:var(--ink2)">رقم طلبك <b class="num" dir="ltr">${esc(lastOrder.no)}</b>. تأكدي إنك ضغطتي «إرسال» في واتساب حتى يوصلنا الطلب.</p>
-    <a class="btn p" href="${esc(lastOrder.url)}" target="_blank" rel="noopener">ما انفتح واتساب؟ أرسلي الطلب من هنا 💬</a>
+    <div class="box" style="width:100%;text-align:center;align-items:center">
+      <b style="color:var(--plum)">ما انفتح واتساب؟ جربي وحدة من هذي:</b>
+      <div class="ctas" style="justify-content:center">
+        <a class="btn p" href="${esc(waApp(lastOrder.msg))}" target="_blank" rel="noopener">فتح واتساب 💬</a>
+        <a class="btn w" href="${esc(waWeb(lastOrder.msg))}" target="_blank" rel="noopener">واتساب ويب 💻</a>
+        <button class="btn y" data-b="copyOrder">انسخي الطلب 📋</button>
+      </div>
+      <span style="font-size:14px;color:var(--ink2)">أو انسخي الطلب وأرسليه بنفسك على واتساب للرقم <b class="num" dir="ltr">${waNum}</b></span>
+    </div>
     <div class="steps3"><div><b>1</b>أرسلي رسالة الطلب على واتساب</div><div><b>2</b>حوّلي المبلغ على الحساب البنكي</div><div><b>3</b>أرسلي لنا صورة الإيصال ونبدأ نجهز طلبك</div></div>
     ${b}
     <a class="more" href="#shop">كمّلي التسوق ${ic.arrow}</a>
@@ -801,6 +811,7 @@ document.addEventListener('click',e=>{
   if(d.b==='undo'){if(hist.length){B=JSON.parse(hist.pop());$('#txt').value=B.text;saveB()}return}
   if(d.b==='clear'){pushHist();B={beads:[],text:'',charms:[]};$('#txt').value='';saveB();return}
   if(d.b==='random'){pushHist();const n=6+Math.floor(Math.random()*5);B.beads=Array.from({length:n},()=>COLORS[Math.floor(Math.random()*COLORS.length)][0]);saveB();return}
+  if(d.b==='copyOrder'){const t=lastOrder?.msg||'';(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('📋 نُسخ الطلب، الصقيه في واتساب'),()=>prompt('انسخي الطلب:',t));return}
   if(d.b==='add'){const letters=[...B.text].filter(c=>c.trim()).join('');
     addToCart({key:'diy'+Date.now(),id:0,name:'تعليقة مفاتيح بتصميمك',base:DIY_PRICE,price:DIY_PRICE+B.charms.length*CHARM_PRICE,q:1,img:T(116),
       extra:designText().replace('تصميم تعليقة مفاتيح: ','خرز: ')});return}
@@ -832,7 +843,7 @@ window.addEventListener('hashchange',route);
 
 const tk=['✋ مصنوعة يدويًا في السعودية','🚚 شحن مجاني فوق 250 ر.س','🎓 توصيل مجاني لطالبات جامعة الأمير مقرن','💬 تأكيد الطلب على واتساب','✨ صمّمي تعليقتك بنفسك'].map(t=>`<span>${t}</span>`).join('');
 $('#tick').innerHTML=tk.repeat(4);
-document.querySelectorAll('.wal').forEach(a=>a.href='https://wa.me/'+WA);
+document.querySelectorAll('.wal').forEach(a=>a.href='https://api.whatsapp.com/send?phone='+WA);
 document.querySelectorAll('.igl').forEach(a=>a.href=IG);
 document.querySelectorAll('.ttl').forEach(a=>a.href=TT);
 $('#nav').innerHTML=NAV.map(([h,n])=>`<a href="#${h}">${n}</a>`).join('');
