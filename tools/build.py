@@ -62,6 +62,7 @@ def page(title, desc, url, image, body, extra='', kind='website'):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="page.css">
+<script>try{{const t=JSON.parse(localStorage.getItem((location.pathname.startsWith('/khrza-site-test/')?'kwt-':'kw-')+'theme'));if(t)document.documentElement.dataset.theme=t}}catch{{}}</script>
 {extra}
 </head>
 <body>

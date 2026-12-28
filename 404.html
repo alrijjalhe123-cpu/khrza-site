@@ -32,5 +32,9 @@ a:focus-visible{outline:3px solid #ff3d8b;outline-offset:3px}
   <p>الصفحة اللي تدورينها غير موجودة أو تغيّر رابطها. سلتك ومفضلتك محفوظة مثل ما هي.</p>
   <div class="ctas"><a class="y" href="/khrza-site/">العودة للرئيسية</a><a href="/khrza-site/#shop">كل المنتجات</a></div>
 </main>
+<script>
+// في النسخة التجريبية ترجع الروابط للنسخة التجريبية نفسها
+if(location.pathname.startsWith('/khrza-site-test/'))document.querySelectorAll('a').forEach(a=>a.href=a.getAttribute('href').replace('/khrza-site/','/khrza-site-test/'));
+</script>
 </body>
 </html>
