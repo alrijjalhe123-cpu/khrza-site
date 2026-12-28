@@ -45,7 +45,7 @@ img.noimg{visibility:hidden}
 [dir=ltr] .flip{transform:scaleX(-1)}
 
 /* الأزرار: p رئيسي واحد في الصفحة، o ثانوي بإطار، more رابط نصي */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:54px;padding:var(--s2) var(--s6);border-radius:var(--r);border:1px solid var(--ink);font-size:18px;font-weight:600;line-height:1.4;transition:background-color .15s,color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:54px;padding:var(--s2) var(--s6);border-radius:var(--r);border:1px solid var(--ink);color:var(--ink);font-size:18px;font-weight:600;line-height:1.4;transition:background-color .15s,color .15s}
 .btn.p{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.p:hover{background:var(--accent-2);border-color:var(--accent-2)}
 .btn.o:hover{background:var(--ink);color:var(--bg)}
@@ -76,6 +76,15 @@ nav.main a.on{border-color:var(--ink);font-weight:600}
 @media(max-width:1180px){nav.main,.ib.wide{display:none}.burger{display:grid;margin-inline-start:-12px}.hbar{gap:var(--s2)}}
 @media(max-width:520px){.hbar{min-height:66px}.logo{font-size:21px;gap:var(--s2)}.logo img{width:40px;height:40px}}
 
+/* رأس الصفحة وقائمة الاختيار */
+.pgh{padding-block:clamp(36px,5vw,64px) var(--s6)}
+.pgh p{margin:var(--s3) 0 0;font-size:20px;max-width:600px;color:var(--ink-2)}
+.crumbs{font-size:var(--t-s);color:var(--ink-2);margin-bottom:var(--s2)}
+.crumbs a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+select{appearance:none;min-height:var(--tap);padding-block:var(--s2);padding-inline:var(--s4) 42px;border:1px solid var(--edge);border-radius:var(--r);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237f9188' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 12px center/20px}
+[dir=ltr] select{background-position:right 12px center}
+@media(max-width:700px){.pgh{padding-block:var(--s6) var(--s5)}.pgh p{font-size:18px}}
+
 /* بطاقة القطعة */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s7) var(--s5)}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -104,6 +113,7 @@ nav.main a.on{border-color:var(--ink);font-weight:600}
 .empty h1,.empty h2{color:var(--ink);font-size:var(--t-h2);margin-bottom:var(--s3)}
 .empty p{margin:0 0 var(--s5)}
 .empty .ctas{justify-content:center}
+.grid .empty{grid-column:1/-1;padding-block:var(--s7)}
 .knot{display:block;width:220px;height:40px;margin:0 auto var(--s5);color:var(--ink);fill:none;stroke:currentColor;stroke-width:1.6}
 .knot circle{fill:var(--band)}
 .sk{padding-block:var(--s8)}

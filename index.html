@@ -87,24 +87,25 @@ window.TEST=location.pathname.startsWith('/khrza-site-test/');window.KW=TEST?'kw
 .follow{border-top:var(--hair);margin-top:var(--gap-section);padding-top:var(--s7);display:flex;justify-content:space-between;align-items:center;gap:var(--s4) var(--s6);flex-wrap:wrap}
 .follow+*{margin-top:0}
 
-/* page header */
-.pgh{background:var(--pink);color:#fff;border-radius:40px;margin-top:6px;padding:clamp(36px,5vw,64px);position:relative;overflow:hidden}
-.pgh::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--yellow);opacity:.9;inset-inline-end:-80px;top:-120px}
-.pgh>*{position:relative;z-index:1}
-.pgh h1{font-size:clamp(44px,5.6vw,80px)}
-.pgh p{margin:6px 0 0;font-size:18px;color:#ffe9f2}
-.crumbs{font-size:14px;font-weight:600;opacity:.9;margin-bottom:8px}
-.crumbs a:hover{text-decoration:underline}
-@media(max-width:700px){.pgh{border-radius:28px}}
-
-/* shop */
-.shop-top{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:28px 0 32px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--edge);background:var(--card);font-size:15px;font-weight:600;transition:background-color .2s,color .2s,transform .25s var(--ease)}
-.chip:hover{transform:translateY(-2px)}
-.chip.on{background:var(--solid);color:#fff}
-.chip small{opacity:.65;margin-inline-start:6px;font-size:12px}
-select{min-height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--edge);background:var(--card);font-size:15px;font-weight:600}
+/* المتجر */
+.tabs{position:sticky;top:77px;z-index:20;background:var(--bg);border-bottom:var(--hair)}
+.tabs .chips{display:flex;justify-content:space-between;gap:var(--s5);overflow-x:auto;scrollbar-width:none}
+.tabs .chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:54px;border-bottom:2px solid transparent;white-space:nowrap}
+.chip:hover{border-color:var(--edge)}
+.chip.on{border-color:var(--ink);font-weight:600}
+.chip:focus-visible{outline-offset:-3px}
+.shop-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding-block:var(--s5)}
+.shop-top p{margin:0;color:var(--ink-2)}
+.gh{grid-column:1/-1;font-size:var(--t-h2);padding-top:var(--s7)}
+.gh:first-child{padding-top:0}
+.ask{margin-top:var(--gap-section);border-top:var(--hair);padding-top:var(--s8);display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--s5) var(--s7)}
+.ask p{margin:var(--s2) 0 0;color:var(--ink-2);max-width:560px}
+@media(max-width:1340px){.tabs .chips{gap:var(--s4)}}
+@media(min-width:1181px) and (max-width:1279px){.chip{font-size:var(--t-s)}}
+@media(max-width:1180px){.tabs .chips{justify-content:flex-start;gap:var(--s5);margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter)}}
+@media(max-width:700px){.ask{grid-template-columns:1fr;padding-top:var(--s7)}}
+@media(max-width:520px){.tabs{top:67px}}
 
 /* product page */
 .pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-block:28px 64px;align-items:start}
@@ -418,18 +419,37 @@ function home(){
     <div class="ctas"><a class="more" href="${IG}" target="_blank" rel="noopener">انستقرام</a><a class="more" href="${TT}" target="_blank" rel="noopener">تيك توك</a></div></div></section>`;
 }
 
+const ABOUT={
+ all:'سلاسل نظارات وتعليقات وأساور وإكسسوارات شعر. اختاري القسم أو تصفّحيها كلها.',
+ glasses:'سلاسل خرز للنظارات، ومنها حاملات لبطاقة العمل أو الجامعة.',
+ phone:'تعليقات خرز قصيرة وطويلة، من الألوان الهادية إلى ألوان البحر.',
+ charms:'للشنطة أو المفاتيح: كرز وصدف ولوبستر وخيل.',
+ bracelets:'ستان وخرز ولؤلؤ، وسوار بحروف عربية أو إنجليزية.',
+ hair:'خرز ملوّن للشعر، وبعضه مع أصداف وتشارمز.',
+ necklaces:'سلاسل وحلق، وأطقم فيها سلسال وحلق وسوار.',
+ more:'خواتم وخلاخيل وساعة، ومنها خلاخيل حجر ولؤلؤ.',
+ ksa:'نخلة وسيفين وألوان الوطن، لليوم الوطني ولكل يوم.',
+ sets:'قطع بنفس الألوان، بسعر أقل من شرائها منفردة.'
+};
 function shop(cat){
   shopState.cat=cat||'all';
-  const list=filtered();
-  const counts=k=>P.filter(p=>match(p,k)).length;
-  const title=shopState.cat==='all'?'كل المنتجات':catName(shopState.cat);
-  return `<div class="wrap"><div class="pgh"><div class="crumbs"><a href="#home">الرئيسية</a> / ${esc(title)}</div><h1 class="disp">${esc(title)}</h1><p class="num">${list.length} قطعة · أضيفي للسلة واطلبي من هنا</p></div>
-    <div class="shop-top">
-      <div class="chips" role="toolbar" aria-label="الأقسام">${[{k:'all',n:'الكل'},...CATS].map(c=>`<button class="chip ${shopState.cat===c.k?'on':''}" data-cat="${c.k}" aria-pressed="${shopState.cat===c.k}">${esc(c.n)}<small class="num">${counts(c.k)}</small></button>`).join('')}</div>
-      <select id="sort" aria-label="الترتيب">${[['feat','الترتيب المقترح'],['low','السعر: الأقل أولًا'],['high','السعر: الأعلى أولًا'],['sale','العروض أولًا']].map(([v,t])=>`<option value="${v}" ${shopState.sort===v?'selected':''}>${t}</option>`).join('')}</select>
-    </div>
-    <div class="grid" id="grid">${list.map(p=>card(p)).join('')||'<p class="empty">ما فيه منتجات هنا</p>'}</div>
+  const title=shopState.cat==='all'?'كل المنتجات':catName(shopState.cat), n=filtered().length;
+  return `<div class="wrap"><div class="pgh"><div class="crumbs"><a href="#home">الرئيسية</a> / ${esc(title)}</div><h1>${esc(title)}</h1><p>${ABOUT[shopState.cat]}</p></div></div>
+    <div class="tabs"><div class="wrap"><div class="chips" role="toolbar" aria-label="الأقسام">${[{k:'all',n:'الكل'},...CATS].map(c=>`<button class="chip ${shopState.cat===c.k?'on':''}" data-cat="${c.k}" aria-pressed="${shopState.cat===c.k}">${esc(c.n)}</button>`).join('')}</div></div></div>
+    <div class="wrap">
+    <div class="shop-top"><p class="num">${n} قطعة</p>
+      <select id="sort" aria-label="الترتيب">${[['feat','الترتيب المقترح'],['low','السعر: الأقل أولًا'],['high','السعر: الأعلى أولًا'],['sale','العروض أولًا']].map(([v,t])=>`<option value="${v}" ${shopState.sort===v?'selected':''}>${t}</option>`).join('')}</select></div>
+    <div class="grid" id="grid">${gridHtml()}</div>
+    <section class="ask"><div><h2>ما لقيتي اللي ببالك؟</h2><p>صمّمي تعليقة مفاتيح بالألوان والحروف اللي تبينها، أو راسليني على واتساب واوصفي لي القطعة.</p></div>
+      <div class="ctas"><a class="btn p" href="#design">صمّمي تعليقتك</a><a class="more" href="${waApp('')}" target="_blank" rel="noopener">راسليني على واتساب</a></div></section>
   </div>`;
+}
+// في «الكل» بالترتيب المقترح: كل قسم تحت عنوانه، وغير ذلك شبكة واحدة
+function gridHtml(){
+  const l=filtered();
+  if(!l.length)return `<div class="empty">${KNOT}<h2>ما فيه قطع في هذا القسم الآن</h2><p>اختاري قسمًا ثانيًا من الشريط فوق، أو شوفي كل القطع.</p><a class="btn o" href="#shop">كل المنتجات</a></div>`;
+  if(shopState.cat!=='all'||shopState.sort!=='feat')return l.map(p=>card(p)).join('');
+  return CATS.filter(c=>c.k!=='ksa').map(c=>{const g=l.filter(p=>p.cat===c.k);return g.length?`<h2 class="gh">${esc(c.n)}</h2>`+g.map(p=>card(p)).join(''):''}).join('');
 }
 const match=(p,k)=>p.cat!=='addon'&&(k==='all'||(k==='ksa'?p.ksa:p.cat===k));
 function filtered(){
@@ -484,7 +504,7 @@ const CHARMS=['⭐','🍒','🐚','🦋','🌸','❤️','🌙','🐟'];
 const colorName=c=>(COLORS.find(x=>x[0]===c)||[,'لون'])[1];
 let B=store.get('builder2',{beads:['#ff3d8b','#f6edd7','#2ed39a','#f6edd7','#ff3d8b'],text:'',charms:[]});
 function design(){
-  return `<div class="wrap"><div class="pgh" style="background:var(--purple)"><div class="crumbs"><a href="#home">الرئيسية</a> / صمّمي تعليقتك</div><h1 class="disp">صمّمي تعليقة مفاتيحك</h1><p>اضغطي على الألوان لإضافة خرز، واضغطي على أي خرزة لحذفها</p></div>
+  return `<div class="wrap"><div class="pgh"><div class="crumbs"><a href="#home">الرئيسية</a> / صمّمي تعليقتك</div><h1 class="disp">صمّمي تعليقة مفاتيحك</h1><p>اضغطي على الألوان لإضافة خرز، واضغطي على أي خرزة لحذفها</p></div>
   ${store.get('guide',0)?'':`<div class="howto" id="guide"><b>أول مرة تصممين؟</b><ol><li>اضغطي على الألوان لإضافة الخرز</li><li>اكتبي حرفًا أو اسمًا، وأضيفي تشارمز إذا حبيتِ</li><li>أضيفي التصميم للسلة، ونخرزه لك باليد</li></ol><button type="button" data-b="guide">فهمت</button></div>`}
   <div class="bld">
     <div class="stage" id="stage"></div>
@@ -582,7 +602,7 @@ const FAQ=()=>[
  ['وين تنحفظ سلتي وبياناتي؟','في متصفحك على جهازك فقط، حتى ما تكتبينها كل مرة. تقدرين تحذفينها بمسح بيانات الموقع من إعدادات المتصفح.']
 ];
 function faq(){
-  return `<div class="wrap"><div class="pgh" style="background:var(--purple)"><div class="crumbs"><a href="#home">الرئيسية</a> / أسئلة شائعة</div><h1 class="disp">أسئلة شائعة</h1><p>إجابات سريعة عن الطلب والدفع والشحن</p></div>
+  return `<div class="wrap"><div class="pgh"><div class="crumbs"><a href="#home">الرئيسية</a> / أسئلة شائعة</div><h1 class="disp">أسئلة شائعة</h1><p>إجابات سريعة عن الطلب والدفع والشحن</p></div>
   <div class="faq">${FAQ().map(([q,a],i)=>`<details ${i?'':'open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}
   <div class="faqend"><p>ما لقيتِ إجابتك؟</p><a class="btn p" href="${waApp('')}" target="_blank" rel="noopener">اسألينا على واتساب</a></div></div></div>`;
 }
@@ -593,7 +613,7 @@ let F=store.get('cust',{name:'',phone:'',city:'',address:'',notes:'',delivery:'s
 function checkout(){
   if(!cart.length)return `<div class="wrap"><div class="pgh"><h1 class="disp">إتمام الطلب</h1></div><div class="empty"><p>سلتك فاضية.</p><a class="btn y" href="#shop">تصفحي المنتجات</a></div></div>`;
   const sub=cartSub();
-  return `<div class="wrap"><div class="pgh" style="background:var(--purple)"><div class="crumbs"><a href="#home">الرئيسية</a> / إتمام الطلب</div><h1 class="disp">إتمام الطلب</h1><p>عبّي بياناتك، وبعد التأكيد يوصلنا طلبك على واتساب</p></div>
+  return `<div class="wrap"><div class="pgh"><div class="crumbs"><a href="#home">الرئيسية</a> / إتمام الطلب</div><h1 class="disp">إتمام الطلب</h1><p>عبّي بياناتك، وبعد التأكيد يوصلنا طلبك على واتساب</p></div>
   <form class="co" id="coForm" novalidate>
     <div class="box">
       <h2>بياناتك</h2>
@@ -738,6 +758,8 @@ function route(){
   $('#app').innerHTML=`<div class="view">${html}</div>`;
   document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
   if(h==='design')drawStage();
+  const tab=$('.chip.on'),bar=tab?.parentNode;
+  if(bar)bar.scrollLeft+=tab.getBoundingClientRect().left+tab.offsetWidth/2-innerWidth/2; // القسم المفتوح ظاهر في الشريط على الجوال
   const h1=$('#app h1'),name=h==='home'?'':h1?.textContent.replace(/[^\p{L}\p{N}\p{M}\s\-–(),]/gu,'').trim();
   document.title=name?tr(name)+' | خرزة وخِيط':'خرزة وخِيط';
   setReport();
@@ -801,7 +823,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   clearErr(e.target);
-  if(e.target.name==='dl'){const u=e.target.value==='uni';$('#addrBox').style.display=u?'none':'grid';$('#shipTx').textContent=shipText(cartSub(),e.target.value)}if(e.target.id==='sort'){shopState.sort=e.target.value;$('#grid').innerHTML=filtered().map(p=>card(p)).join('')}});
+  if(e.target.name==='dl'){const u=e.target.value==='uni';$('#addrBox').style.display=u?'none':'grid';$('#shipTx').textContent=shipText(cartSub(),e.target.value)}if(e.target.id==='sort'){shopState.sort=e.target.value;$('#grid').innerHTML=gridHtml()}});
 document.addEventListener('mousemove',e=>{const z=e.target.closest('#zoom.z');if(!z)return;const r=z.getBoundingClientRect();z.querySelector('img').style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`});
 document.addEventListener('click',e=>{const z=e.target.closest('#zoom');if(z)z.classList.toggle('z')});
 scrim.addEventListener('click',closeAll);
