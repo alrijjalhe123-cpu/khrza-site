@@ -644,7 +644,13 @@ function drawStage(){
 }
 
 /* ---------- cart ---------- */
-const saveCart=()=>{store.set('cart3',cart);drawCart()};
+const saveCart=()=>{store.set('cart3',cart);drawCart();refreshCheckout()};
+// يحدّث ملخص الطلب إذا تغيّرت السلة وصفحة إتمام الطلب مفتوحة، مع الحفاظ على البيانات المكتوبة
+function refreshCheckout(){
+  if(location.hash!=='#checkout')return;
+  if($('#coForm'))readForm();
+  $('#app').innerHTML=`<div class="view" style="animation:none">${checkout()}</div>`;
+}
 const lineTotal=c=>c.price*c.q;
 const cartN=()=>cart.reduce((a,c)=>a+c.q,0);
 const cartSub=()=>cart.reduce((a,c)=>a+lineTotal(c),0);
@@ -754,7 +760,7 @@ function submitOrder(){
   const msg=orderMessage(no,F);
   lastOrder={no,msg,total:cartSub(),tbd:hasTBD()};store.set('lastOrder2',lastOrder);
   window.open(waApp(msg),'_blank','noopener');
-  cart=[];saveCart();location.hash='done';
+  location.hash='done';cart=[];saveCart();
 }
 function done(){
   if(!lastOrder)return `<div class="wrap"><p class="empty">ما فيه طلب حالي. <a class="more" href="#shop">تسوّقي</a></p></div>`;
