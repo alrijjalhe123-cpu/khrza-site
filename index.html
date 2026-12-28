@@ -20,6 +20,10 @@
 <meta property="og:image:alt" content="ميداليات وسلاسل خرز من خرزة وخِيط">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/mark.png">
+<link rel="canonical" href="https://alrijjalhe123-cpu.github.io/khrza-site/">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"خرزة وخِيط","url":"https://alrijjalhe123-cpu.github.io/khrza-site/","logo":"https://alrijjalhe123-cpu.github.io/khrza-site/img/mark.png","sameAs":["https://www.instagram.com/beadsthread1","https://www.tiktok.com/@beadsthread1"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -306,6 +310,10 @@ select{min-height:46px;padding:0 16px;border-radius:999px;border:2px solid var(-
 .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;color:var(--plum)}
 .addrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .addrow .btn{flex:1}
+.shr{display:flex;gap:10px;flex-wrap:wrap}
+.shr button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:15px}
+.shr button:hover{border-color:var(--plum)}
+.shr svg{width:18px;height:18px}
 .opt label{display:block;font-weight:700;color:var(--plum);margin-bottom:8px}
 .fld{width:100%;min-height:54px;padding:12px 18px;border-radius:18px;border:2px solid var(--plum);background:#fff;font-size:16px}
 textarea.fld{min-height:90px;resize:vertical}
@@ -406,8 +414,8 @@ footer .logo span:first-child{border-color:#fff}
       <a class="logo" href="#home" style="margin-bottom:16px"><span><img src="img/mark.png" alt=""></span><span class="disp">خرزة وخِيط</span></a>
       <p style="margin:0;font-size:15px;line-height:1.9;max-width:340px">إكسسوارات خرز ملوّنة مصنوعة باليد في السعودية. اطلبي من هنا، ونأكد طلبك معك على واتساب.</p>
     </div>
-    <div><h4>تسوّقي</h4><a href="#shop">جميع المنتجات</a><a href="#shop-sets">المجموعات</a><a href="#shop-ksa">منتجات KSA</a><a href="#design">صمّمي تعليقتك</a></div>
-    <div><h4>طلبك</h4><a href="#" data-open-cart>السلة</a><a href="#favorites">المفضلة</a><a class="wal" target="_blank" rel="noopener">تواصلي معنا على واتساب</a></div>
+    <div><h4>تسوّقي</h4><a href="#shop">جميع المنتجات</a><a href="#shop-sets">المجموعات</a><a href="#shop-ksa">منتجات KSA</a><a href="#design">صمّمي تعليقتك</a><a href="p/">دليل المنتجات</a></div>
+    <div><h4>طلبك</h4><a href="#" data-open-cart>السلة</a><a href="#favorites">المفضلة</a><a class="wal" target="_blank" rel="noopener">تواصلي معنا على واتساب</a><a class="rep" target="_blank" rel="noopener">بلّغي عن مشكلة</a></div>
     <div><h4>تابعينا</h4><a class="igl" target="_blank" rel="noopener">انستقرام</a><a class="ttl" target="_blank" rel="noopener">تيك توك</a></div>
   </div>
   <div class="wrap cp"><span>© <span class="num">2026</span> خرزة وخِيط</span><div class="pay"><span>الدفع: تحويل بنكي</span></div></div>
@@ -457,7 +465,10 @@ const pad=i=>String(i).padStart(3,'0');
 const T=i=>`img/t/${pad(i)}.webp`, L=i=>`img/l/${pad(i)}.webp`;
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('en-US')+' ر.س';
 const catName=k=>(CATS.find(c=>c.k===k)||{}).n||'إكسسوارات';
-const ic={heart:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>',
+const shareUrl=id=>new URL(`p/${id}.html`,location.href.split(/[?#]/)[0]).href; // صفحة المنتج اللي تطلع صورته على واتساب
+const ic={share:'<svg class="i" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11H5v9h14v-9h-1"/></svg>',
+ link:'<svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>',
+ heart:'<svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>',
  arrow:'<svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
  bag:'<svg class="i" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
  ext:'<svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
@@ -588,6 +599,7 @@ function product(id){
         <button class="btn p" data-addp="${p.id}">أضيفي للسلة ${ic.bag}</button>
         <button class="fav ${favs.has(p.id)?'on':''}" style="position:static;width:58px;height:58px;flex:none" data-fav="${p.id}" aria-label="المفضلة" aria-pressed="${favs.has(p.id)}">${ic.heart}</button>
       </div>
+      <div class="shr"><button type="button" data-share="${p.id}">${ic.share} مشاركة</button><button type="button" data-copy="${esc(shareUrl(p.id))}">${ic.link} نسخ الرابط</button></div>
       <div class="perks"><div><b>🧵</b>صناعة يدوية</div><div><b>🚚</b>شحن مجاني فوق ${FREE_SHIP} ر.س</div><div><b>💬</b>تأكيد الطلب على واتساب</div></div>
     </div>
   </div>
@@ -813,6 +825,12 @@ function saveFavs(id){
   document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.classList.toggle('on',favs.has(id));b.setAttribute('aria-pressed',favs.has(id))});
   favCountDraw();
 }
+// رسالة «بلّغي عن مشكلة» جاهزة ومعها رابط الصفحة الحالية ونوع الجهاز
+function setReport(){
+  const ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?'آيفون/آيباد':/Android/.test(ua)?'أندرويد':'كمبيوتر';
+  const msg=`⚠️ بلاغ عن مشكلة في الموقع\n\nاكتبي المشكلة هنا: \n\nالصفحة: ${location.href}\nالجهاز: ${dev} (${innerWidth}×${innerHeight})`;
+  document.querySelectorAll('.rep').forEach(a=>a.href=waApp(msg));
+}
 function route(){
   const h=location.hash.slice(1)||'home'; let html;
   if(h.startsWith('product-'))html=product(+h.slice(8));
@@ -827,6 +845,9 @@ function route(){
   $('#app').innerHTML=`<div class="view">${html}</div>`;
   document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
   if(h==='design')drawStage();
+  const h1=$('#app h1'),name=h==='home'?'':h1?.textContent.replace(/[^\p{L}\p{N}\p{M}\s\-–(),]/gu,'').trim();
+  document.title=name?name+' | خرزة وخِيط':'خرزة وخِيط';
+  setReport();
   pq=1;
   closeAll(); window.scrollTo({top:0,behavior:'instant'});
 }
@@ -846,6 +867,9 @@ document.addEventListener('click',e=>{
   if(d.cq){const[i,st]=d.cq.split('|').map(Number);if(cart[i].q+st<1)removeFromCart(i);else{cart[i].q+=st;saveCart()}return}
   if(d.crm){removeFromCart(+d.crm);return}
   if('openCart' in d){e.preventDefault();openPanel($('#cart'));return}
+  if(d.share){const p=byId[+d.share],url=shareUrl(p.id);
+    const copy=()=>(navigator.clipboard?.writeText(url)||Promise.reject()).then(()=>toast('📋 نُسخ رابط القطعة'),()=>prompt('انسخي:',url));
+    navigator.share?navigator.share({title:p.name+' | خرزة وخِيط',url}).catch(e=>{if(e.name!=='AbortError')copy()}):copy();return}
   if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>toast('📋 نُسخ'),()=>prompt('انسخي:',d.copy));return}
   if(d.go){location.hash=d.go;return}
   if(d.cat){location.hash=d.cat==='all'?'shop':'shop-'+d.cat;return}
@@ -895,8 +919,8 @@ document.querySelectorAll('.wal').forEach(a=>a.href='https://api.whatsapp.com/se
 document.querySelectorAll('.igl').forEach(a=>a.href=IG);
 document.querySelectorAll('.ttl').forEach(a=>a.href=TT);
 $('#nav').innerHTML=NAV.map(([h,n])=>`<a href="#${h}">${n}</a>`).join('');
-$('#mnav').innerHTML=NAV.map(([h,n])=>`<a href="#${h}">${n}<span aria-hidden="true">‹</span></a>`).join('')+`<a href="#favorites">المفضلة 💗<span aria-hidden="true">‹</span></a><a href="#" data-open-cart>السلة 🛍<span aria-hidden="true">‹</span></a>`;
-favCountDraw();drawCart();
+$('#mnav').innerHTML=NAV.map(([h,n])=>`<a href="#${h}">${n}<span aria-hidden="true">‹</span></a>`).join('')+`<a href="#favorites">المفضلة 💗<span aria-hidden="true">‹</span></a><a href="#" data-open-cart>السلة 🛍<span aria-hidden="true">‹</span></a><a class="rep" target="_blank" rel="noopener">بلّغي عن مشكلة<span aria-hidden="true">‹</span></a>`;
+favCountDraw();drawCart();setReport();
 
 fetch('products.json').then(r=>r.json()).then(d=>{P=d;P.forEach(p=>byId[p.id]=p);route()})
  .catch(()=>{$('#app').innerHTML='<p class="wrap empty">تعذّر تحميل المنتجات. حدّثي الصفحة.</p>'});
