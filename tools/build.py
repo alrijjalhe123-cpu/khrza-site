@@ -17,6 +17,8 @@ CREAM = (245, 236, 215)
 
 index = (ROOT / 'index.html').read_text(encoding='utf-8')
 CATS = dict(re.findall(r"\{k:'(\w+)',n:'([^']+)'", index))
+BY = dict(re.findall(r"^ (\w+):'([^']+)'", index[index.index('const BY={'):index.index('function product(')], re.M))
+WA = re.search(r"WA='(\d+)'", index)[1]
 FREE_SHIP = re.search(r'FREE_SHIP=(\d+)', index)[1]
 products = [p for p in json.loads((ROOT / 'products.json').read_text(encoding='utf-8')) if p['cat'] != 'addon']
 
@@ -55,37 +57,39 @@ def page(title, desc, url, image, body, extra='', kind='website'):
 <meta property="og:image" content="{image}">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2a0f3a">
+<meta name="theme-color" content="#f7f0e0">
 <link rel="icon" href="../img/mark.png">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css">
 <link rel="stylesheet" href="page.css">
-<script>try{{const t=JSON.parse(localStorage.getItem((location.pathname.startsWith('/khrza-site-test/')?'kwt-':'kw-')+'theme'));if(t)document.documentElement.dataset.theme=t}}catch{{}}</script>
+<script>try{{const t=JSON.parse(localStorage.getItem((location.pathname.startsWith('/khrza-site-test/')?'kwt-':'kw-')+'theme'));document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}}catch{{}}</script>
 {extra}
 </head>
 <body>
-<header><a class="logo" href="../"><img src="../img/mark.png" alt="" width="46" height="46">{BRAND}</a><a class="all" href="./">كل المنتجات</a></header>
-<main>
+<div class="notice">الشحن مجاني فوق {FREE_SHIP} ر.س، والتوصيل مجاني لطالبات جامعة الأمير مقرن</div>
+<header><div class="wrap hbar"><a class="logo" href="../"><img src="../img/mark.png" alt="" width="48" height="48"><span>{BRAND}</span></a><a class="more all" href="../#shop">تسوّقي</a></div></header>
+<main class="wrap">
 {body}
 </main>
-<footer><a href="../">{BRAND}</a> · إكسسوارات خرز مصنوعة باليد في السعودية</footer>
+<footer><div class="wrap cp"><a href="../">{BRAND}</a><nav><a href="./">كل القطع</a><a href="../#faq">أسئلة شائعة</a><a href="https://api.whatsapp.com/send?phone={WA}">واتساب</a></nav></div></footer>
 </body>
 </html>
 '''
 
 
 def card(p):
-    return (f'<a class="card" href="{p["id"]}.html"><img loading="lazy" src="../img/t/{p["id"]:03d}.webp" alt="" width="300" height="375">'
-            f'<b>{escape(p["name"])}</b><span>{price_html(p)}</span></a>')
+    return (f'<a class="card" href="{p["id"]}.html"><span class="ph"><img loading="lazy" src="../img/t/{p["id"]:03d}.webp" alt="" width="300" height="375"></span>'
+            f'<span class="n">{escape(p["name"])}</span><span class="price">{price_html(p)}</span></a>')
 
 
 def product_page(p):
     name, cat, url = p['name'], CATS[p['cat']], f'{SITE}p/{p["id"]}.html'
     image = f'{SITE}img/s/{p["id"]:03d}.jpg'
     price = ('يبدأ من ' if p['opts'] else 'السعر ') + money(p['price']) if p['price'] else 'السعر حسب الخيار'
-    desc = f'{name} من {BRAND}. {price}. قطعة خرز مصنوعة باليد في السعودية، وشحن مجاني للطلبات فوق {FREE_SHIP} ر.س.'
+    desc = f'{name} من {BRAND}. {price}. {BY.get(p.get("by"), "متجر سعودي لقطع الخرز والإكسسوارات.")} شحن مجاني للطلبات فوق {FREE_SHIP} ر.س.'
     ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': name, 'image': image, 'description': desc,
           'category': cat, 'url': url, 'brand': {'@type': 'Brand', 'name': BRAND}}
     if p['price']:
@@ -93,18 +97,19 @@ def product_page(p):
     same = [x for x in products if x['cat'] == p['cat']]
     i = same.index(p)
     related = [x for x in (same[i + 1:] + same[:i])[:4]]
-    body = f'''<nav class="crumbs"><a href="../">الرئيسية</a> / <a href="../#shop-{p["cat"]}">{escape(cat)}</a></nav>
-<article>
-<img class="big" src="../img/l/{p["id"]:03d}.webp" alt="{escape(name)}" width="1120" height="1400">
-<div>
+    about = f'<p>{BY[p["by"]]}</p>' if p.get('by') else ''
+    body = f'''<nav class="crumbs d"><a href="../">الرئيسية</a> / <a href="../#shop-{p["cat"]}">{escape(cat)}</a></nav>
+<article class="pp">
+<div class="pimg"><img src="../img/l/{p["id"]:03d}.webp" alt="{escape(name)}" width="1120" height="1400"></div>
+<div class="pinfo">
 <h1>{escape(name)}</h1>
-<p class="price">{price_html(p)}</p>
-<p>مصنوعة يدويًا بالخرز، وكل قطعة تختلف قليلًا عن غيرها. تجهيز الطلب وشحنه من السعودية.</p>
-<a class="btn" href="../#product-{p["id"]}">اطلبيها من المتجر</a>
-<ul><li>شحن مجاني فوق {FREE_SHIP} ر.س</li><li>تأكيد الطلب على واتساب</li></ul>
+<div class="price">{price_html(p)}</div>
+{about}
+<a class="btn p" href="../#product-{p["id"]}">اطلبيها من المتجر</a>
+<dl class="facts"><div><dt>الشحن</dt><dd>مجاني لكل مناطق المملكة فوق {FREE_SHIP} ر.س</dd></div><div><dt>طالبات جامعة الأمير مقرن</dt><dd>توصيل مجاني داخل الجامعة</dd></div><div><dt>الدفع</dt><dd>تحويل بنكي بعد تأكيد الطلب</dd></div></dl>
 </div>
 </article>
-<h2>قد يعجبك أيضًا</h2>
+<h2 class="gt">من نفس القسم</h2>
 <div class="grid">{''.join(map(card, related))}</div>'''
     return page(f'{name} | {BRAND}', desc, url, image, body, json_ld(ld), 'product')
 
@@ -123,10 +128,10 @@ def main():
         with Image.open(ROOT / f'img/l/{p["id"]:03d}.webp') as im:
             ImageOps.fit(im.convert('RGB'), (600, 600), Image.LANCZOS).save(ROOT / f'img/s/{p["id"]:03d}.jpg', quality=80, optimize=True, progressive=True)
 
-    sections = ''.join(f'<h2>{escape(n)}</h2><div class="grid">{"".join(card(p) for p in products if p["cat"] == k)}</div>'
+    sections = ''.join(f'<h2 class="gt">{escape(n)}</h2><div class="grid">{"".join(card(p) for p in products if p["cat"] == k)}</div>'
                        for k, n in CATS.items() if any(p['cat'] == k for p in products))
-    (ROOT / 'p/index.html').write_text(page(f'كل المنتجات | {BRAND}', f'كل قطع {BRAND}: {len(products)} قطعة خرز مصنوعة باليد في السعودية.',
-                                            SITE + 'p/', SITE + 'img/og.jpg', f'<h1>كل المنتجات</h1>{sections}'), encoding='utf-8')
+    (ROOT / 'p/index.html').write_text(page(f'كل المنتجات | {BRAND}', f'كل قطع {BRAND}: {len(products)} قطعة من سلاسل النظارات والتعليقات والأساور وإكسسوارات الشعر.',
+                                            SITE + 'p/', SITE + 'img/og.jpg', f'<div class="pgh"><h1>كل القطع</h1><p>{len(products)} قطعة في صفحة واحدة. اضغطي على القطعة لتفاصيلها وطلبها.</p></div>{sections}'), encoding='utf-8')
 
     urls = [SITE, SITE + 'p/'] + [f'{SITE}p/{p["id"]}.html' for p in products]
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

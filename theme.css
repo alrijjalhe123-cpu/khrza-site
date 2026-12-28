@@ -7,7 +7,7 @@
   /* استخدامها */
   --bg:var(--cream); --surface:#fffaf0; --ink:var(--green); --ink-2:#48635a; --line:#d8ceb6; --edge:#7f9188;
   --accent:var(--red); --accent-2:#a81c33; --on-accent:#fff; --accent-ink:var(--red);
-  --band:var(--sage); --on-band:var(--green); --foot:var(--green); --on-foot:var(--cream);
+  --bad:#fbe6e2; --band:var(--sage); --on-band:var(--green); --foot:var(--green); --on-foot:var(--cream);
   /* الخط: عائلة واحدة وخمسة مقاسات */
   --font:'El Messiri','Tahoma',sans-serif;
   --t-s:15px; --t-m:17px; --t-l:21px; --t-h2:clamp(30px,3.6vw,46px); --t-h1:clamp(42px,5.1vw,74px); --t-page:clamp(38px,4.8vw,62px);
@@ -21,7 +21,7 @@
   color-scheme:dark;
   --bg:#13241f; --surface:#1b3029; --ink:#f7f0e0; --ink-2:#b9cabf; --line:#33503f; --edge:#6f8c80;
   --accent:#d0304a; --accent-2:#b5233b; --accent-ink:#ff94a3;
-  --band:#25473b; --on-band:#f7f0e0; --foot:#0d1a16;
+  --bad:#3c2529; --band:#25473b; --on-band:#f7f0e0; --foot:#0d1a16;
 }
 
 /* الأساس */
@@ -107,6 +107,39 @@ select{appearance:none;min-height:var(--tap);padding-block:var(--s2);padding-inl
 .ph .fav{position:absolute;top:0;inset-inline-end:0;color:var(--green)}
 .ph .fav .i{fill:var(--cream);width:24px;height:24px}
 .fav.on .i,.ph .fav.on .i{fill:var(--red);stroke:var(--red)}
+
+/* صفحة القطعة */
+.crumbs.d{margin:0;padding-top:var(--s5)}
+.pp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);padding-top:var(--s4);align-items:start}
+.pimg{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.pinfo{position:sticky;top:110px;display:flex;flex-direction:column;gap:var(--s5)}
+.pinfo h1{font-size:clamp(34px,3.7vw,50px)}
+.pinfo>.price{font-size:26px;font-weight:600;line-height:1.4;margin-top:calc(-1*var(--s3))}
+.pinfo>.price small,.pinfo>.price s{font-weight:400;font-size:var(--t-m)}
+.pinfo p{margin:0}
+.facts{margin:0;display:grid;gap:var(--s3);max-width:520px}
+.facts div{border-top:1px solid var(--line);padding-top:var(--s3)}
+.maker .facts div{border-color:currentColor}
+.facts dt{font-weight:700}.facts dd{margin:0}
+@media(max-width:860px){.pp{grid-template-columns:minmax(0,1fr);gap:var(--s5)}.pinfo{position:static}.pimg{margin-inline:calc(-1*var(--gutter));border-radius:0;aspect-ratio:1/1}}
+
+/* الحقول */
+.fl label{display:block;font-weight:600;margin-bottom:var(--s2)}
+.fl small{display:block;color:var(--accent-ink);font-size:var(--t-s);font-weight:600;line-height:1.6}
+.fl small:not(:empty){margin-top:var(--s1)}
+.hint{font-size:var(--t-s);color:var(--ink-2);line-height:1.7}
+.fl .hint{margin-top:var(--s2)}
+.fld{width:100%;min-height:54px;padding:var(--s2) var(--s4);border:1px solid var(--edge);border-radius:var(--r);background-color:var(--surface)}
+textarea.fld{min-height:96px;resize:vertical;padding-block:var(--s3)}
+.fld::placeholder{color:var(--ink-2);opacity:1}
+.fld:focus{outline:2px solid var(--ink);outline-offset:1px}
+.fld.bad{border-color:var(--accent-ink);background-color:var(--bad)}
+.check{display:flex;gap:var(--s3);align-items:center;min-height:var(--tap);cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}
+.qty{display:inline-flex;align-items:center;flex:none;min-height:54px;border:1px solid var(--edge);border-radius:var(--r)}
+.qty button{width:var(--tap);height:var(--tap);display:grid;place-items:center}
+.qty button .i{width:18px;height:18px}
+.qty span{min-width:24px;text-align:center;font-weight:600}
 
 /* الصفحات الفارغة والأخطاء والتحميل */
 .empty{max-width:520px;margin-inline:auto;padding-block:var(--gap-section);text-align:center;color:var(--ink-2)}
