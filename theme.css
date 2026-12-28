@@ -149,6 +149,7 @@ textarea.fld{min-height:96px;resize:vertical;padding-block:var(--s3)}
 .grid .empty{grid-column:1/-1;padding-block:var(--s7)}
 .knot{display:block;width:220px;height:40px;margin:0 auto var(--s5);color:var(--ink);fill:none;stroke:currentColor;stroke-width:1.6}
 .knot circle{fill:var(--band)}
+.knot.lost{height:76px}
 .sk{padding-block:var(--s8)}
 .sk i{display:block;background:var(--line);border-radius:var(--r);animation:sk 1.4s ease-in-out infinite alternate}
 .sk .l1{width:min(420px,80%);height:52px;margin-bottom:var(--s4)} .sk .l2{width:min(280px,55%);height:20px;margin-bottom:var(--s7)}

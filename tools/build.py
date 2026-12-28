@@ -131,7 +131,7 @@ def main():
     sections = ''.join(f'<h2 class="gt">{escape(n)}</h2><div class="grid">{"".join(card(p) for p in products if p["cat"] == k)}</div>'
                        for k, n in CATS.items() if any(p['cat'] == k for p in products))
     (ROOT / 'p/index.html').write_text(page(f'كل المنتجات | {BRAND}', f'كل قطع {BRAND}: {len(products)} قطعة من سلاسل النظارات والتعليقات والأساور وإكسسوارات الشعر.',
-                                            SITE + 'p/', SITE + 'img/og.jpg', f'<div class="pgh"><h1>كل القطع</h1><p>{len(products)} قطعة في صفحة واحدة. اضغطي على القطعة لتفاصيلها وطلبها.</p></div>{sections}'), encoding='utf-8')
+                                            SITE + 'p/', SITE + 'img/og.jpg', f'<div class="pgh"><h1>كل القطع</h1><p>{len(products)} قطعة في صفحة واحدة. اضغطي على القطعة لتفاصيلها وطلبها.</p><div class="ctas"><a class="btn p" href="../#shop">افتحي المتجر</a></div></div>{sections}'), encoding='utf-8')
 
     urls = [SITE, SITE + 'p/'] + [f'{SITE}p/{p["id"]}.html' for p in products]
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

@@ -17,7 +17,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ميداليات وسلاسل خرز من خرزة وخِيط">
+<meta property="og:image:alt" content="ميدالية شنط على شكل صدفة، من خرزة وخِيط">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/mark.png">
 <link rel="canonical" href="https://alrijjalhe123-cpu.github.io/khrza-site/">
@@ -40,9 +40,6 @@ window.TEST=location.pathname.startsWith('/khrza-site-test/');window.KW=TEST?'kw
 </script>
 <style>
 /* الألوان والمقاسات من theme.css. هنا ترتيب الصفحات فقط */
-/* مؤقت: أسماء قديمة لصفحات لم تُحدّث بعد */
-:root{--plum:var(--foot);--head:var(--ink);--pink:var(--accent);--purple:var(--foot);--yellow:var(--sage);--orange:var(--edge);--card:var(--surface);--ink2:var(--ink-2);--mute:var(--ink-2);--solid:var(--foot);--on-l:var(--ink);--ptx:var(--ink);--bad:var(--surface);--pink-l:var(--surface);--purple-l:var(--surface);--yellow-l:var(--surface);--mint-l:var(--surface);--sky-l:var(--surface);--ease:ease-out;--soft:ease-out}
-
 /* الرئيسية */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(700px,82vh)}
 .hero .tx{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:var(--s8);padding-inline-end:var(--s7);padding-inline-start:max(var(--gutter),calc((100vw - var(--page))/2))}
@@ -316,15 +313,15 @@ const FREE_SHIP=250, CHARM_PRICE=3, DIY_PRICE=25;
 /* =================================== */
 const IG='https://www.instagram.com/beadsthread1', TT='https://www.tiktok.com/@beadsthread1';
 const CATS=[
- {k:'glasses',n:'سلاسل نظارات وبطاقات',img:59,c:'var(--yellow)'},
- {k:'phone',n:'تعليقات جوال',img:89,c:'var(--mint)'},
- {k:'charms',n:'ميداليات وتعليقات شنط',img:74,c:'var(--pink)'},
- {k:'bracelets',n:'أساور',img:12,c:'var(--sky)'},
- {k:'hair',n:'إكسسوارات شعر',img:97,c:'var(--purple)'},
- {k:'necklaces',n:'سلاسل وأطقم',img:16,c:'var(--orange)'},
- {k:'more',n:'خواتم وخلاخيل',img:24,c:'var(--mint)'},
- {k:'ksa',n:'منتجات KSA',img:4,c:'var(--yellow)'},
- {k:'sets',n:'المجموعات',img:110,c:'var(--pink)'}
+ {k:'glasses',n:'سلاسل نظارات وبطاقات',img:59},
+ {k:'phone',n:'تعليقات جوال',img:89},
+ {k:'charms',n:'ميداليات وتعليقات شنط',img:74},
+ {k:'bracelets',n:'أساور',img:12},
+ {k:'hair',n:'إكسسوارات شعر',img:97},
+ {k:'necklaces',n:'سلاسل وأطقم',img:16},
+ {k:'more',n:'خواتم وخلاخيل',img:24},
+ {k:'ksa',n:'منتجات KSA',img:4},
+ {k:'sets',n:'المجموعات',img:110}
 ];
 const NAV=[['home','الرئيسية'],['shop','كل المنتجات'],['shop-ksa','منتجات KSA'],['shop-sets','المجموعات'],['shop-glasses','سلاسل نظارات'],['shop-charms','ميداليات'],['design','صمّمي تعليقتك']];
 const BEST=[78,76,27,33,66,89,32,75,74,59];
@@ -339,6 +336,8 @@ const I=(n,c='')=>`<svg class="i ${c}" aria-hidden="true"><use href="icons.svg#$
 const ic={heart:I('heart'),arrow:I('arrow-left','flip'),bag:I('shopping-bag'),plus:I('plus'),minus:I('minus'),share:I('share-2'),link:I('link'),ext:I('external-link'),x:I('x'),
  prev:I('chevron-right','flip'),next:I('chevron-left','flip')};
 const KNOT='<svg class="knot" viewBox="0 0 220 40" aria-hidden="true"><path d="M0 20h70c22 0 18-16 40-16s18 32 40 32 6-16 24-16h46"/><circle cx="46" cy="20" r="7"/><circle cx="110" cy="4" r="0"/><circle cx="186" cy="20" r="7"/></svg>'
+// خيط مقطوع وخرزة ضايعة: لصفحات «غير موجودة» (نفس الرسم في 404.html)
+const LOST='<svg class="knot lost" viewBox="0 0 220 76" aria-hidden="true"><path d="M0 20h62c14 0 20 8 24 20M220 20h-62c-14 0-20 8-22 18"/><circle cx="40" cy="20" r="7"/><circle cx="180" cy="20" r="7"/><circle cx="111" cy="66" r="7"/></svg>';
 
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(KW+k))??d}catch{return d}},set(k,v){try{localStorage.setItem(KW+k,JSON.stringify(v))}catch{}}};
 const EN=document.documentElement.lang==='en';
@@ -449,8 +448,9 @@ function filtered(){
   return l;
 }
 
-function notFound(title='الصفحة غير موجودة',text='الرابط اللي فتحتيه غير صحيح أو تغيّر.'){
-  return `<div class="wrap"><div class="empty"><div style="font-size:56px" aria-hidden="true"></div><h1 class="disp" style="font-size:clamp(34px,6vw,52px);color:var(--head)">${title}</h1><p>${text}</p><div class="ctas" style="justify-content:center"><a class="btn y" href="#home">العودة للرئيسية</a><a class="btn w" href="#shop">كل المنتجات</a></div></div></div>`;
+function notFound(piece){
+  const home=c=>`<a class="${c}" href="#home">العودة للرئيسية</a>`, all=c=>`<a class="${c}" href="#shop">تصفّحي القطع</a>`;
+  return `<div class="wrap"><div class="empty">${LOST}<h1>${piece?'هالقطعة غير موجودة':'هالخرزة ضاعت مني'}</h1><p>${piece?'يمكن خلصت أو تغيّر رابطها. سلتك ومفضلتك محفوظة.':'الرابط اللي فتحتيه غير صحيح أو تغيّر. سلتك ومفضلتك محفوظة.'}</p><div class="ctas">${piece?all('btn p')+home('more'):home('btn p')+all('more')}</div></div></div>`;
 }
 const facts=()=>`<dl class="facts"><div><dt>الشحن</dt><dd>مجاني لكل مناطق المملكة فوق ${FREE_SHIP} ر.س</dd></div><div><dt>طالبات جامعة الأمير مقرن</dt><dd>توصيل مجاني داخل الجامعة</dd></div><div><dt>الدفع</dt><dd>تحويل بنكي بعد تأكيد الطلب</dd></div></dl>`;
 // وصف القطعة حسب "by" في products.json. قطعة بدون by (معدن أو غيره) لا يُكتب أنها مشغولة باليد. يقرأها tools/build.py أيضًا
@@ -461,7 +461,7 @@ const BY={
 };
 function product(id){
   const p=byId[id];
-  if(!p)return notFound('هالقطعة غير موجودة','يمكن خلصت أو تغيّر رابطها. شوفي باقي القطع.');
+  if(!p)return notFound(true);
   const same=P.filter(x=>x.cat===p.cat), at=same.indexOf(p), rel=[...same.slice(at+1),...same.slice(0,at)].slice(0,4);
   return `<div class="wrap"><div class="crumbs d"><a href="#home">الرئيسية</a> / <a href="#shop-${p.cat}">${esc(catName(p.cat))}</a></div>
   <div class="pp">
@@ -743,7 +743,7 @@ function setReport(){
 const closed=MAINTENANCE&&!new URLSearchParams(location.search).has('preview');
 function maintenance(){
   document.body.classList.add('closed');
-  $('#app').innerHTML=`<div class="wrap view"><div class="empty"><div style="font-size:64px" aria-hidden="true"></div><h1 class="disp" style="font-size:clamp(34px,6vw,56px);color:var(--head)">نرتّب الخرز ونرجع لكم قريب</h1><p>المتجر تحت التحديث. سلتك ومفضلتك محفوظة مثل ما هي.</p><div class="ctas" style="justify-content:center"><a class="btn p" href="${waApp('')}" target="_blank" rel="noopener">تواصلي معنا على واتساب</a></div></div></div>`;
+  $('#app').innerHTML=`<div class="wrap view"><div class="empty">${KNOT}<h1>أرتّب الخرز وأرجع لكم قريب</h1><p>المتجر مقفل مؤقتًا. سلتك ومفضلتك محفوظة على جهازك.</p><a class="btn p" href="${waApp('')}" target="_blank" rel="noopener">راسليني على واتساب</a></div></div>`;
 }
 function route(){
   if(closed)return maintenance();
@@ -841,6 +841,7 @@ $('#nav').innerHTML=NAV.map(([h,n])=>`<a href="#${h}">${n}</a>`).join('');
 $('#mnav').innerHTML=`<div class="mset"><button data-lang><span class="lg"></span></button><button data-theme-t></button></div>`+NAV.map(([h,n])=>`<a href="#${h}">${n}${ic.next}</a>`).join('')+`<a class="s" href="#favorites">المفضلة</a><a class="s" href="#" data-open-cart>السلة</a><a class="s" href="#faq">أسئلة شائعة</a><a class="s rep" target="_blank" rel="noopener">بلّغي عن مشكلة</a>`;
 function setTheme(n){
   document.documentElement.dataset.theme=n;
+  $('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor; // لون شريط المتصفح في الجوال
   const dark=n==='dark',label=dark?'الوضع الفاتح':'الوضع الليلي';
   document.querySelectorAll('[data-theme-t]').forEach(b=>{b.innerHTML=I(dark?'sun':'moon')+(b.classList.contains('ib')?'':`<span>${label}</span>`);b.setAttribute('aria-label',label)});
 }

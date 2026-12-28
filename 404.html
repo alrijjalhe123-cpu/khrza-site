@@ -5,36 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الصفحة غير موجودة | خرزة وخِيط</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2a0f3a">
+<meta name="theme-color" content="#f7f0e0">
 <!-- الروابط هنا كاملة (/khrza-site/) لأن الصفحة تظهر على أي عنوان خاطئ. إذا تغيّر عنوان الموقع عدّليها. -->
 <link rel="icon" href="/khrza-site/img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:#2a0f3a;color:#fff;font:17px/1.8 'Rubik',system-ui,sans-serif;text-align:center}
-main{max-width:560px}
-.beads{display:flex;justify-content:center;align-items:center;gap:6px;margin-bottom:20px;direction:ltr}
-.beads i{width:26px;height:26px;border-radius:50%;box-shadow:inset -4px -5px 8px rgba(0,0,0,.25),inset 4px 4px 6px rgba(255,255,255,.55)}
-.beads b{width:52px;height:58px;border-radius:14px;background:#fff;color:#2a0f3a;display:grid;place-items:center;font-size:32px;line-height:1}
-h1{font-family:'Lalezar','Rubik',sans-serif;font-weight:400;font-size:clamp(36px,9vw,56px);line-height:1.25;margin:0 0 8px}
-p{margin:0 0 28px;color:#e6dcff}
-.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-a{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:999px;font-weight:700;text-decoration:none;color:#2a0f3a;background:#fff}
-a.y{background:#ffd23f}
-a:focus-visible{outline:3px solid #ff3d8b;outline-offset:3px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/khrza-site/theme.css">
 </head>
 <body>
-<main>
-  <div class="beads" aria-hidden="true"><i style="background:#ff3d8b"></i><i style="background:#ffd23f"></i><b>4</b><b>0</b><b>4</b><i style="background:#2ed39a"></i><i style="background:#3fb8f0"></i></div>
-  <h1>هالخرزة ضاعت منّا</h1>
-  <p>الصفحة اللي تدورينها غير موجودة أو تغيّر رابطها. سلتك ومفضلتك محفوظة مثل ما هي.</p>
-  <div class="ctas"><a class="y" href="/khrza-site/">العودة للرئيسية</a><a href="/khrza-site/#shop">كل المنتجات</a></div>
-</main>
+<header><div class="wrap hbar"><a class="logo" href="/khrza-site/"><img src="/khrza-site/img/mark.png" alt="" width="48" height="48"><span>خرزة وخِيط</span></a></div></header>
+<main class="wrap"><div class="empty">
+  <svg class="knot lost" viewBox="0 0 220 76" aria-hidden="true"><path d="M0 20h62c14 0 20 8 24 20M220 20h-62c-14 0-20 8-22 18"/><circle cx="40" cy="20" r="7"/><circle cx="180" cy="20" r="7"/><circle cx="111" cy="66" r="7"/></svg>
+  <h1>هالخرزة ضاعت مني</h1>
+  <p>الرابط اللي فتحتيه غير صحيح أو تغيّر. سلتك ومفضلتك محفوظة.</p>
+  <div class="ctas"><a class="btn p" href="/khrza-site/">العودة للرئيسية</a><a class="more" href="/khrza-site/#shop">تصفّحي القطع</a></div>
+</div></main>
 <script>
-// في النسخة التجريبية ترجع الروابط للنسخة التجريبية نفسها
-if(location.pathname.startsWith('/khrza-site-test/'))document.querySelectorAll('a').forEach(a=>a.href=a.getAttribute('href').replace('/khrza-site/','/khrza-site-test/'));
+// اللغة والوضع الليلي مثل المتجر. في النسخة التجريبية ترجع الروابط للنسخة التجريبية نفسها
+const test=location.pathname.startsWith('/khrza-site-test/'),root=document.documentElement;
+const get=k=>{try{return JSON.parse(localStorage.getItem((test?'kwt-':'kw-')+k))}catch{}};
+root.dataset.theme=get('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
+if(test)document.querySelectorAll('a').forEach(a=>a.href=a.getAttribute('href').replace('/khrza-site/','/khrza-site-test/'));
+if(get('lang')==='en'){
+  root.lang='en';root.dir='ltr';document.title='Page not found | خرزة وخِيط';
+  for(const [s,t] of [['h1','I lost this bead'],['p','This link is wrong or has changed. Your cart and favorites are safe.'],['.btn','Back to home'],['.more','Browse the pieces']])document.querySelector(s).textContent=t;
+}
 </script>
 </body>
 </html>

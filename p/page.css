@@ -1,6 +1,7 @@
 /* صفحات المنتجات المنفصلة: الشكل من theme.css، وهنا الفروق فقط */
 .hbar{justify-content:space-between}
 .gt{margin:var(--gap-section) 0 var(--s6)}
+.pgh .ctas{margin-top:var(--s5)}
 .pgh+.gt{margin-top:var(--s6)}
 .card .price{color:var(--ink-2)}
 .cp{align-items:center;border:0}
