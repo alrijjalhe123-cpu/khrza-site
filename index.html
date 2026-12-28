@@ -6,6 +6,19 @@
 <title>خرزة وخِيط</title>
 <meta name="description" content="خرزة وخِيط: إكسسوارات خرز ملوّنة مصنوعة يدويًا في السعودية. سلاسل نظارات، تعليقات جوال وشنط، أساور وإكسسوارات شعر.">
 <meta name="theme-color" content="#2a0f3a">
+<!-- بطاقة المشاركة على واتساب ومواقع التواصل -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="خرزة وخِيط">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:url" content="https://alrijjalhe123-cpu.github.io/khrza-site/">
+<meta property="og:title" content="خرزة وخِيط | إكسسوارات خرز يدوية">
+<meta property="og:description" content="سلاسل نظارات، تعليقات جوال وشنط، أساور وإكسسوارات شعر، مصنوعة باليد في السعودية.">
+<meta property="og:image" content="https://alrijjalhe123-cpu.github.io/khrza-site/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ميداليات وسلاسل خرز من خرزة وخِيط">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -349,8 +362,9 @@ textarea.fld{min-height:90px;resize:vertical}
 .sres a{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px;border-radius:16px;font-weight:600}
 .sres a:hover{background:var(--pink-l)}
 .sres .ph{aspect-ratio:1;border-radius:12px;overflow:hidden}
-.toast{position:fixed;bottom:24px;inset-inline:16px;margin-inline:auto;width:fit-content;text-align:center;transform:translateY(160%);visibility:hidden;background:var(--plum);color:#fff;padding:14px 22px;border-radius:999px;z-index:60;font-weight:600;transition:transform .4s var(--ease),visibility .4s;max-width:calc(100vw - 32px);border:2px solid var(--yellow)}
+.toast{position:fixed;bottom:24px;inset-inline:16px;margin-inline:auto;width:fit-content;text-align:center;transform:translateY(160%);visibility:hidden;background:var(--plum);color:#fff;padding:14px 22px;border-radius:999px;z-index:60;font-weight:600;transition:transform .4s var(--ease),visibility .4s;max-width:calc(100vw - 32px);border:2px solid var(--yellow);display:flex;align-items:center;justify-content:center;gap:14px}
 .toast.on{transform:none;visibility:visible}
+.toast button{flex:none;padding:4px 16px;min-height:36px;border-radius:999px;background:var(--yellow);color:var(--plum);font-weight:700}
 
 /* footer */
 footer{background:var(--plum);color:#d9c7e4;margin-top:clamp(56px,7vw,96px);border-radius:40px 40px 0 0}
@@ -546,15 +560,18 @@ const match=(p,k)=>p.cat!=='addon'&&(k==='all'||(k==='ksa'?p.ksa:p.cat===k));
 function filtered(){
   const l=P.filter(p=>match(p,shopState.cat));
   const s=shopState.sort;
-  if(s==='low')l.sort((a,b)=>a.price-b.price);
+  if(s==='low')l.sort((a,b)=>(a.price?0:1)-(b.price?0:1)||a.price-b.price);
   if(s==='high')l.sort((a,b)=>b.price-a.price);
   if(s==='sale')l.sort((a,b)=>(b.old?1:0)-(a.old?1:0));
   return l;
 }
 
+function notFound(title='الصفحة غير موجودة',text='الرابط اللي فتحتيه غير صحيح أو تغيّر.'){
+  return `<div class="wrap"><div class="empty"><div style="font-size:56px" aria-hidden="true">🧵</div><h1 class="disp" style="font-size:clamp(34px,6vw,52px);color:var(--plum)">${title}</h1><p>${text}</p><div class="ctas" style="justify-content:center"><a class="btn y" href="#home">العودة للرئيسية</a><a class="btn w" href="#shop">كل المنتجات</a></div></div></div>`;
+}
 function product(id){
   const p=byId[id];
-  if(!p)return `<p class="wrap empty">المنتج غير موجود. <a class="more" href="#shop">العودة للمنتجات</a></p>`;
+  if(!p)return notFound('هالقطعة غير موجودة','يمكن خلصت أو تغيّر رابطها. شوفي باقي القطع.');
   const rel=P.filter(x=>x.id!==p.id&&x.cat===p.cat&&x.cat!=='addon').slice(0,4);
   return `<div class="wrap"><div class="crumbs d"><a href="#home">الرئيسية</a> / <a href="#shop-${p.cat}">${esc(catName(p.cat))}</a> / ${esc(p.name)}</div>
   <div class="pp">
@@ -614,9 +631,9 @@ function drawStage(){
   const st=$('#stage'); if(!st)return;
   const letters=[...B.text].filter(c=>c.trim());
   st.innerHTML=`<div class="ring"></div><div class="clasp"></div>
-   <div class="chain">${B.beads.map((c,i)=>`<span class="bead" style="background:${c}" data-rm="${i}" title="احذفي الخرزة"></span>`).join('')}
+   <div class="chain">${B.beads.map((c,i)=>`<button type="button" class="bead" style="background:${c}" data-rm="${i}" title="احذفي الخرزة" aria-label="احذفي خرزة ${colorName(c)}"></button>`).join('')}
    ${letters.map(l=>`<span class="bead l">${esc(l)}</span>`).join('')}
-   ${B.beads.slice().reverse().slice(0,3).map(c=>`<span class="bead" style="background:${c};width:26px;height:26px"></span>`).join('')}
+   ${B.beads.slice().reverse().slice(0,3).map((c,k)=>`<button type="button" class="bead" style="background:${c};width:26px;height:26px" data-rm="${B.beads.length-1-k}" title="احذفي الخرزة" aria-label="احذفي خرزة ${colorName(c)}"></button>`).join('')}
    </div><div style="display:flex;gap:10px;justify-content:center;position:relative">${B.charms.map((c,i)=>`<button class="charm" data-rmc="${i}" title="احذفي التشارم">${c}</button>`).join('')}</div>
    ${B.beads.length+letters.length===0?'<p class="hint">ابدئي بإضافة خرز من الألوان</p>':''}`;
   const total=DIY_PRICE+B.charms.length*CHARM_PRICE;
@@ -637,6 +654,14 @@ function addToCart(item){
   same?same.q+=item.q:cart.push(item);
   saveCart();toast(`🛍 أُضيفت «${item.name}» للسلة`);
   const b=$('#cartCount');b.animate?.([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:400});
+}
+function removeFromCart(i){
+  const [it]=cart.splice(i,1);saveCart();
+  toast(`🗑 حُذفت «${it.name}» من السلة`,()=>{
+    const same=cart.find(c=>c.key===it.key);
+    same?same.q+=it.q:cart.splice(i,0,it);
+    saveCart();
+  });
 }
 function addProduct(id,q=1,charm=false,opt=''){
   const p=byId[id]; if(!p)return;
@@ -759,25 +784,40 @@ function done(){
 const scrim=$('#scrim');
 function openPanel(el){closeAll();el.classList.add('on');scrim.classList.add('on');}
 function closeAll(){document.querySelectorAll('.drawer.on,.srch.on').forEach(e=>e.classList.remove('on'));scrim.classList.remove('on')}
-let tt;function toast(m){$('#toast').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2600)}
+let tt,undoFn=null;
+// toast(رسالة) أو toast(رسالة, دالة التراجع) لإظهار زر «تراجع»
+function toast(m,undo){
+  const el=$('#toast'),tx=document.createElement('span');tx.textContent=m;el.replaceChildren(tx);undoFn=undo||null;
+  if(undo){const b=document.createElement('button');b.type='button';b.dataset.undo='';b.textContent='تراجع';el.append(b)}
+  el.style.bottom=$('#cart').classList.contains('on')?$('#cartFoot').offsetHeight+14+'px':''; // ما تغطي زر إتمام الطلب
+  el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),undo?6000:2600);
+}
+// توحيد الكتابة العربية للبحث: الهمزات، التاء المربوطة، الألف المقصورة، التشكيل والتطويل
+const norm=s=>String(s).toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/[ئى]/g,'ي').replace(/ة/g,'ه').replace(/ء/g,'').replace(/\s+/g,' ').trim();
 function search(q){
-  q=q.trim(); const r=q?P.filter(p=>p.cat!=='addon'&&(p.name+' '+catName(p.cat)).toLowerCase().includes(q.toLowerCase())).slice(0,12):BEST.map(i=>byId[i]).filter(Boolean).slice(0,5);
-  $('#sres').innerHTML=(q?'':'<p style="color:var(--mute);margin:4px 8px 8px;font-size:14px;font-weight:600">🔥 الأكثر طلبًا</p>')+(r.map(p=>`<a href="#product-${p.id}" data-close><span class="ph"><img src="${T(p.id)}" alt=""></span><span>${esc(p.name)}</span><span class="num" style="color:var(--plum)">${fmt(p.price)}</span></a>`).join('')||'<p class="empty" style="padding:24px">ما لقينا نتائج</p>');
+  q=norm(q); const r=q?P.filter(p=>p.cat!=='addon'&&norm(p.name+' '+catName(p.cat)).includes(q)).slice(0,12):BEST.map(i=>byId[i]).filter(Boolean).slice(0,5);
+  $('#sres').innerHTML=(q?'':'<p style="color:var(--mute);margin:4px 8px 8px;font-size:14px;font-weight:600">🔥 الأكثر طلبًا</p>')+(r.map(p=>`<a href="#product-${p.id}" data-close><span class="ph"><img src="${T(p.id)}" alt=""></span><span>${esc(p.name)}</span><span class="num" style="color:var(--plum)">${p.price?fmt(p.price):'حسب الخيار'}</span></a>`).join('')||'<p class="empty" style="padding:24px">ما لقينا نتائج</p>');
 }
 
 /* ---------- router ---------- */
 let pq=1;
 let favCountDraw=()=>{$('#favCount').textContent=favs.size||''};
+function saveFavs(id){
+  store.set('favs',[...favs]);
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.classList.toggle('on',favs.has(id));b.setAttribute('aria-pressed',favs.has(id))});
+  favCountDraw();
+}
 function route(){
   const h=location.hash.slice(1)||'home'; let html;
   if(h.startsWith('product-'))html=product(+h.slice(8));
   else if(h==='shop')html=shop('all');
-  else if(h.startsWith('shop-'))html=shop(h.slice(5));
+  else if(h.startsWith('shop-')&&CATS.some(c=>c.k===h.slice(5)))html=shop(h.slice(5));
   else if(h==='design')html=design();
   else if(h==='favorites')html=favorites();
   else if(h==='checkout')html=checkout();
   else if(h==='done')html=done();
-  else html=home();
+  else if(h==='home')html=home();
+  else html=notFound();
   $('#app').innerHTML=`<div class="view">${html}</div>`;
   document.querySelectorAll('nav.main a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
   if(h==='design')drawStage();
@@ -789,16 +829,16 @@ function route(){
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,a,[data-go]'); if(!t)return;
   const d=t.dataset;
-  if(d.fav){e.stopPropagation();const id=+d.fav;favs.has(id)?favs.delete(id):favs.add(id);store.set('favs',[...favs]);
-    document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.classList.toggle('on',favs.has(id));b.setAttribute('aria-pressed',favs.has(id))});
-    favCountDraw();toast(favs.has(id)?'💗 أُضيفت للمفضلة':'أُزيلت من المفضلة');return}
+  if('undo' in d){const f=undoFn;f?.();toast('↩ تم التراجع');return}
+  if(d.fav){e.stopPropagation();const id=+d.fav,before=[...favs];favs.has(id)?favs.delete(id):favs.add(id);saveFavs(id);
+    if(favs.has(id))toast('💗 أُضيفت للمفضلة');else toast('💔 أُزيلت من المفضلة',()=>{favs=new Set(before);saveFavs(id)});return}
   if(d.add){e.stopPropagation();const p=byId[+d.add];if(p.opts)location.hash='product-'+p.id;else addProduct(p.id);return}
   if(d.addp){const p=byId[+d.addp];const o=$('#optIn');const opt=o?o.value.trim():'';
     if(p.opts&&!opt){o.classList.add('bad');o.focus();toast('اكتبي الخيار المطلوب أول 🎨');return}
     addProduct(p.id,pq,$('#addCharm')?.checked,opt);return}
   if(d.q){pq=Math.max(1,pq+ +d.q);$('#qv').textContent=pq;return}
-  if(d.cq){const[i,st]=d.cq.split('|').map(Number);cart[i].q+=st;if(cart[i].q<1)cart.splice(i,1);saveCart();return}
-  if(d.crm){cart.splice(+d.crm,1);saveCart();return}
+  if(d.cq){const[i,st]=d.cq.split('|').map(Number);if(cart[i].q+st<1)removeFromCart(i);else{cart[i].q+=st;saveCart()}return}
+  if(d.crm){removeFromCart(+d.crm);return}
   if('openCart' in d){e.preventDefault();openPanel($('#cart'));return}
   if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>toast('📋 نُسخ'),()=>prompt('انسخي:',d.copy));return}
   if(d.go){location.hash=d.go;return}
@@ -809,7 +849,9 @@ document.addEventListener('click',e=>{
   if(d.rm){pushHist();B.beads.splice(+d.rm,1);saveB();return}
   if(d.rmc){pushHist();B.charms.splice(+d.rmc,1);saveB();return}
   if(d.b==='undo'){if(hist.length){B=JSON.parse(hist.pop());$('#txt').value=B.text;saveB()}return}
-  if(d.b==='clear'){pushHist();B={beads:[],text:'',charms:[]};$('#txt').value='';saveB();return}
+  if(d.b==='clear'){if(!B.beads.length&&!B.text&&!B.charms.length)return;
+    const before=JSON.stringify(B);pushHist();B={beads:[],text:'',charms:[]};$('#txt').value='';saveB();
+    toast('🗑 مُسح التصميم',()=>{pushHist();B=JSON.parse(before);if($('#txt'))$('#txt').value=B.text;saveB()});return}
   if(d.b==='random'){pushHist();const n=6+Math.floor(Math.random()*5);B.beads=Array.from({length:n},()=>COLORS[Math.floor(Math.random()*COLORS.length)][0]);saveB();return}
   if(d.b==='copyOrder'){const t=lastOrder?.msg||'';(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>toast('📋 نُسخ الطلب، الصقيه في واتساب'),()=>prompt('انسخي الطلب:',t));return}
   if(d.b==='add'){const letters=[...B.text].filter(c=>c.trim()).join('');
