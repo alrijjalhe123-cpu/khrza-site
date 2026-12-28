@@ -161,16 +161,19 @@ button.bead:hover{outline:2px solid currentColor;outline-offset:2px}
 }
 @media(max-width:520px){.stage{top:67px}}
 
-/* faq */
-.faq{max-width:820px;margin:0 auto;padding-block:36px 24px;display:grid;gap:12px}
-.faq details{background:var(--card);border:2px solid var(--edge);border-radius:22px}
-.faq summary{cursor:pointer;padding:18px 22px;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+/* الأسئلة الشائعة */
+.faq section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:var(--s3) clamp(32px,6vw,88px);padding-top:var(--s7)}
+.faq section:first-child{padding-top:var(--s3)}
+.faq h2{font-size:28px;padding-top:var(--s3)}
+.faq details{border-top:var(--hair)}
+.faq section div>:last-child{border-bottom:var(--hair)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s4);min-height:64px;padding-block:var(--s3);font-weight:600;font-size:19px;line-height:1.5}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--pink)}
-.faq [open] summary::after{content:"−"}
-.faq details p{margin:0;padding:0 22px 20px;color:var(--ink2)}
-.faqend{text-align:center;padding-top:20px}
-.faqend p{margin:0 0 12px;font-weight:700}
+.faq summary:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.faq summary .i{flex:none;width:20px;height:20px}
+.faq details[open] .o,.faq details:not([open]) .c{display:none}
+.faq details p{margin:0;padding-bottom:var(--s5);max-width:640px;color:var(--ink-2)}
+@media(max-width:800px){.faq section{grid-template-columns:minmax(0,1fr)}}
 
 /* السلة والقائمة والبحث */
 .scrim{position:fixed;inset:0;background:rgba(13,26,22,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
@@ -484,9 +487,11 @@ function product(id){
 
 function favorites(){
   const l=[...favs].map(i=>byId[i]).filter(Boolean);
-  return `<div class="wrap"><div class="pgh"><div class="crumbs"><a href="#home">الرئيسية</a> / المفضلة</div><h1 class="disp">مفضلتي</h1><p>القطع اللي عجبتك، جاهزة تضيفينها للسلة</p></div>
-  <section class="blk" style="padding-top:36px">
-  ${l.length?`<div class="grid">${l.map(p=>card(p)).join('')}</div>`:`<div class="empty"><p>ما أضفتِ شي للمفضلة بعد. اضغطي على القلب في أي قطعة.</p><a class="btn y" href="#shop">تصفحي المنتجات</a></div>`}</section></div>`;
+  if(!l.length)return `<div class="wrap"><div class="empty">${KNOT}<h1>مفضلتك فاضية</h1><p>اضغطي القلب على أي قطعة تعجبك، وتلقينها هنا متى ما رجعتِ من نفس الجهاز.</p><a class="btn p" href="#shop">تصفّحي القطع</a></div></div>`;
+  return `<div class="wrap"><div class="pgh"><div class="crumbs"><a href="#home">الرئيسية</a> / المفضلة</div><h1>مفضلتي</h1><p>القطع اللي حفظتيها على هذا الجهاز.</p></div>
+  <div class="grid">${l.map(p=>card(p)).join('')}</div>
+  <section class="ask"><div><h2>باقي ما قررتِ؟</h2><p>شوفي بقية القطع، أو راسليني على واتساب وأساعدك تختارين.</p></div>
+    <div class="ctas"><a class="btn p" href="#shop">تصفّحي القطع</a><a class="more" href="${waApp('')}" target="_blank" rel="noopener">راسليني على واتساب</a></div></section></div>`;
 }
 
 /* ---------- keychain builder ---------- */
@@ -591,21 +596,25 @@ function drawCart(){
 /* ---------- FAQ ---------- */
 const payText=()=>BANK.iban?'بعد تأكيد الطلب تظهر لك بيانات الحساب، وترسلين لي إيصال التحويل على واتساب.':'بعد تأكيد الطلب أرسل لك بيانات الحساب على واتساب، وترسلين لي إيصال التحويل.';
 const FAQ=()=>[
- ['كيف أطلب؟','أضيفي القطع للسلة، اضغطي «إتمام الطلب»، وعبّي بياناتك. بعدها يفتح واتساب ورسالة طلبك جاهزة. ما يوصلنا الطلب إلا إذا ضغطتِ «إرسال» في واتساب.'],
- ['كيف أدفع؟','الدفع بتحويل بنكي. '+payText()],
- ['كم رسوم الشحن؟',`الشحن مجاني لكل مناطق المملكة للطلبات فوق ${FREE_SHIP} ر.س. للطلبات الأقل نأكد معك رسوم الشحن على واتساب.`],
- ['هل فيه توصيل داخل الجامعة؟','نعم، التوصيل مجاني للطالبات داخل جامعة الأمير مقرن. اختاري «استلام داخل جامعة الأمير مقرن» عند إتمام الطلب.'],
- ['وش يعني «يبدأ من» أو «حسب الخيار»؟','هذي القطع لها أكثر من لون أو مقاس أو نوع، وقد يختلف سعرها. اكتبي اللي تبينه في صفحة القطعة، ونأكد لك السعر على واتساب.'],
- ['أقدر أصمم قطعة بنفسي؟',`نعم، من صفحة «صمّمي تعليقتك» تختارين ألوان الخرز والحروف والتشارمز. التعليقة بـ ${DIY_PRICE} ر.س، وكل تشارم ${CHARM_PRICE} ر.س.`],
- ['هل القطعة نفس الصورة بالضبط؟','كل قطعة تُخرز باليد، فممكن تختلف قليلًا عن الصورة.'],
- ['ما انفتح واتساب، وش أسوي؟','بعد تأكيد الطلب تلقين أزرار لفتح واتساب أو واتساب ويب، وزر لنسخ الطلب وإرساله بنفسك.'],
- ['أبي أعدل طلبي أو ألغيه','راسلينا على واتساب واكتبي رقم الطلب، مثل KH-261228-1234.'],
- ['وين تنحفظ سلتي وبياناتي؟','في متصفحك على جهازك فقط، حتى ما تكتبينها كل مرة. تقدرين تحذفينها بمسح بيانات الموقع من إعدادات المتصفح.']
+ ['الطلب',[
+  ['كيف أطلب؟','أضيفي القطع للسلة، اضغطي «إتمام الطلب»، وعبّي بياناتك. بعدها يفتح واتساب ورسالة طلبك جاهزة. ما يوصلني الطلب إلا إذا ضغطتِ «إرسال» في واتساب.'],
+  ['ما فتح واتساب، وش أسوي؟','في الصفحة اللي تظهر لك بعد الطلب زر يفتح واتساب، ورابط لواتساب ويب، ورابط ينسخ الطلب عشان ترسلينه بنفسك.'],
+  ['أبي أعدل طلبي أو ألغيه','راسليني على واتساب واكتبي رقم الطلب، مثل KH-261228-1234.'],
+  ['وين تنحفظ سلتي وبياناتي؟','في متصفحك على جهازك فقط، حتى ما تكتبينها كل مرة. تقدرين تحذفينها بمسح بيانات الموقع من إعدادات المتصفح.']]],
+ ['الدفع والشحن',[
+  ['كيف أدفع؟','الدفع بتحويل بنكي. '+payText()],
+  ['كم رسوم الشحن؟',`الشحن مجاني لكل مناطق المملكة للطلبات فوق ${FREE_SHIP} ر.س. للطلبات الأقل أأكّد معك الرسوم على واتساب قبل الدفع.`],
+  ['هل فيه توصيل داخل الجامعة؟','نعم، التوصيل مجاني للطالبات داخل جامعة الأمير مقرن. اختاري «استلام داخل جامعة الأمير مقرن» عند إتمام الطلب.']]],
+ ['القطع',[
+  ['وش يعني «يبدأ من» أو «حسب الخيار»؟','هذي القطع لها أكثر من لون أو مقاس أو نوع، وقد يختلف سعرها. اكتبي اللي تبينه في صفحة القطعة، وأأكّد لك السعر على واتساب.'],
+  ['أقدر أصمم قطعة بنفسي؟',`نعم، من صفحة «صمّمي تعليقتك» تختارين ألوان الخرز والحروف والتشارمز. التعليقة بـ ${DIY_PRICE} ر.س، وكل تشارم ${CHARM_PRICE} ر.س.`],
+  ['هل القطعة نفس الصورة بالضبط؟','القطع المخروزة أشتغلها باليد وحدة وحدة، فممكن تختلف قليلًا عن الصورة.']]]
 ];
 function faq(){
-  return `<div class="wrap"><div class="pgh"><div class="crumbs"><a href="#home">الرئيسية</a> / أسئلة شائعة</div><h1 class="disp">أسئلة شائعة</h1><p>إجابات سريعة عن الطلب والدفع والشحن</p></div>
-  <div class="faq">${FAQ().map(([q,a],i)=>`<details ${i?'':'open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}
-  <div class="faqend"><p>ما لقيتِ إجابتك؟</p><a class="btn p" href="${waApp('')}" target="_blank" rel="noopener">اسألينا على واتساب</a></div></div></div>`;
+  return `<div class="wrap"><div class="pgh"><div class="crumbs"><a href="#home">الرئيسية</a> / أسئلة شائعة</div><h1>أسئلة شائعة</h1><p>عن الطلب والدفع والشحن والقطع.</p></div>
+  <div class="faq">${FAQ().map(([t,l],g)=>`<section><h2>${t}</h2><div>${l.map(([q,a],i)=>`<details ${g||i?'':'open'}><summary>${q}${I('plus','o')}${I('minus','c')}</summary><p>${a}</p></details>`).join('')}</div></section>`).join('')}</div>
+  <section class="ask"><div><h2>ما لقيتِ إجابتك؟</h2><p>اكتبي لي سؤالك على واتساب وأرد عليك بنفسي.</p></div>
+    <div class="ctas"><a class="btn p" href="${waApp('')}" target="_blank" rel="noopener">اسأليني على واتساب</a></div></section></div>`;
 }
 
 /* ---------- checkout ---------- */
@@ -723,6 +732,7 @@ function saveFavs(id){
   store.set('favs',[...favs]);
   document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.classList.toggle('on',favs.has(id));b.setAttribute('aria-pressed',favs.has(id))});
   favCountDraw();
+  if(location.hash==='#favorites')$('#app').innerHTML=`<div class="view" style="animation:none">${favorites()}</div>`;
 }
 // رسالة «بلّغي عن مشكلة» جاهزة ومعها رابط الصفحة الحالية ونوع الجهاز
 function setReport(){
