@@ -408,7 +408,7 @@ function home(){
   </section>`:''}
 
   <section class="sec diy">
-    <div class="sample" aria-hidden="true">${beads.map(bead).join('')}<b>ن</b><b>و</b><b>ر</b><b>ة</b>${beads.slice().reverse().map(bead).join('')}</div>
+    <div class="sample" aria-hidden="true">${beads.map(bead).join('')}${[...(EN?'NOOR':'نورة')].map(c=>`<b>${c}</b>`).join('')}${beads.slice().reverse().map(bead).join('')}</div>
     <div class="wrap"><h2>اسمك أو حروفك على تعليقة مفاتيح</h2>
       <p>اختاري ألوان الخرز والحروف وشوفي الشكل قدامك. التعليقة ${DIY_PRICE} ر.س، وكل تشارم ${CHARM_PRICE} ر.س.</p>
       <a class="btn o" href="#design">صمّمي تعليقتك</a></div>
