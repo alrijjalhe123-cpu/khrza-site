@@ -125,6 +125,8 @@ const NAMES = { // أسماء المنتجات
 'سوار تحديد جنس الجنين':'Gender reveal bracelet',
 };
 const TEXT = {
+// صمّمي تعليقتك
+'اختاري الألوان والحروف، وأخرزها لك بنفس الترتيب.':'Choose the colors and letters, and I’ll bead it for you in the same order.','اضغطي على لون لإضافة خرزة':'Tap a color to add a bead','اضغطي على خرزة في التعليقة لحذفها':'Tap a bead on the keychain to remove it','اكتبي اسمك وأضيفي تشارمز':'Write your name and add charms','عربي أو إنجليزي، حتى # حروف.':'Arabic or English, up to # letters.','# من #':'# of #','# ر.س للواحد':'# SAR each','اقترحي لي ألوانًا':'Suggest colors','سعر التعليقة':'Keychain price','منها # ر.س للتشارمز':'Includes # SAR for charms','التعليقة تكفي # خرزة. احذفي خرزة لتضيفي غيرها':'The keychain fits # beads. Remove one to add another','أقصى عدد # تشارمز. احذفي واحدًا لتضيفي غيره':'You can add up to # charms. Remove one to add another','نجمة':'Star','كرز':'Cherry','صدفة':'Shell','فراشة':'Butterfly','زهرة':'Flower','قلب':'Heart','هلال':'Crescent','سمكة':'Fish',
 // صفحة القطعة
 'خرز مشغول باليد، لذلك تختلف كل قطعة قليلًا عن الثانية.':'Beaded by hand, so each piece differs slightly from the next.','خيوط مجدولة وملفوفة باليد ومزيّنة بتشارمز.':'Cord braided and wrapped by hand, finished with charms.','من خيط الستان، أجهّزه لك بنفسي.':'Made of satin cord, and I prepare it for you myself.','وش اللون أو المقاس اللي تبينه؟':'Which color or size would you like?','لهذي القطعة أكثر من خيار، وقد يختلف السعر. أأكّده معك على واتساب قبل الدفع.':'This piece comes in more than one option, and the price may differ. I’ll confirm it with you on WhatsApp before you pay.','لهذي القطعة أكثر من خيار. أأكّده معك على واتساب قبل الدفع.':'This piece comes in more than one option. I’ll confirm it with you on WhatsApp before you pay.','اكتبي اللون أو المقاس أول، مثل: ذهبي':'Enter a color or size first, for example: gold','من نفس القسم':'More from this category',
 // المتجر
@@ -198,6 +200,7 @@ const PATTERNS = [ // جمل فيها اسم قطعة أو نص تكتبه ال�
 [/^أُضيفت «(.+)» للسلة$/, a => `Added “${tr(a)}” to your cart`],
 [/^حُذفت «(.+)» من السلة$/, a => `Removed “${tr(a)}” from your cart`],
 [/^احذفي خرزة (.+)$/, a => `Remove ${tr(a).toLowerCase()} bead`],
+[/^احذفي تشارم (.+)$/, a => `Remove ${tr(a).toLowerCase()} charm`],
 [/^الخيار: (.+)$/, a => `Option: ${a}`],
 [/^الكمية: (\d+)$/, a => `Quantity: ${a}`],
 [/^خرز: (.+)$/, a => `Beads: ${a.split('، ').map(tr).join(', ')}`],
